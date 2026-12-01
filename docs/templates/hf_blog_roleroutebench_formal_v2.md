@@ -6,7 +6,7 @@ and sequenced specialist agents. RoleRouteBench evaluates dynamic role routing
 in a reproducible tool environment: a router sees public state, selects a role
 or `STOP`, observes the outcome, and decides again.
 
-The current dataset candidate, `4.2.0-rc.1`, updates Formal Proof to a new
+The published dataset revision `4.2.0-rc.1` updates Formal Proof to a new
 50-packet coordination domain. Track B has **122 reference trajectories across
 four domains**. The legacy Track A remains a byte-identical, LLM-generated
 simulated track; empirical Track A V1 has never been released, and V2 awaits a
@@ -50,30 +50,151 @@ in this update. Formal40 belongs to the earlier `4.1.0-rc.1` revision; the new
 task, adapter and executor contract mean a before/after score difference is
 not a router improvement measurement.
 
-## Current results
+## Results by domain
 
-The table uses each domain's declared primary endpoint. Database and Code use
-public workflow pass or independently correct final state (`P + E`); Formal v2
-uses terminal workflow success after proof checks; Structured Data uses the
-trusted-gold end-task answer. Aggregates combine unlike endpoints and serve
-only as coverage summaries.
+Database and Code use public workflow pass or independently correct final
+state (`P + E`). Formal v2 uses terminal workflow success after proof checks;
+Structured Data uses the trusted-gold end-task answer. These different
+endpoints are reported separately. Workflow and independent outcome columns
+also distinguish a correct artifact from successful coordination. Results
+are single runs and do not establish statistical or causal superiority.
 
-| Method | Database / 12 | Code / 20 | Formal v2 / 50 | Structured / 40 | Total / 122 |
-|---|---:|---:|---:|---:|---:|
-| SOL | 10 | 15 | 27 | 27 | 79 |
-| DREX 9B | 9 | 11 | 24 | 28 | 72 |
-| JEV | 9 | 12 | 22 | 23 | 66 |
-| PPLX Decider Flash | 8 | 14 | 30 | 20 | 72 |
-| Fixed workflow | 7 | 14 | 15 | 29 | 65 |
-| Single agent | 9 | 13 |  | 25 |  |
-| GPT-OSS-20B router (Formal only) |  |  | 21 |  |  |
+### Database migration and integrity (12 tasks; Qwen3.5-9B)
 
-On Formal v2, independent final proof audit passes are PPLX 30/50, SOL
-28/50, DREX 24/50, JEV 24/50, GPT-OSS-20B 22/50 and fixed workflow 15/50.
-These are distinct from the workflow passes above. Every full-50 Formal run
-passed its execution validation with zero infrastructure-affected episodes.
-There is no matched single-agent Formal v2 run. Results are single runs on a
-transparent cohort and do not establish statistical or causal superiority.
+| Method | Primary P + E | Workflow pass | Independent final state |
+|---|---:|---:|---:|
+| SOL | 10/12 | 10/12 | 10/12 |
+| DREX 9B | 9/12 | 8/12 | 9/12 |
+| JEV | 9/12 | 9/12 | 9/12 |
+| PPLX Decider Flash | 8/12 | 7/12 | 8/12 |
+| Fixed workflow | 7/12 | 7/12 | 7/12 |
+| Single agent | 9/12 | 9/12 | 9/12 |
+
+### Code debugging (20 tasks; Gemini 2.5 Flash)
+
+| Method | Primary P + E | Workflow pass | Independent final patch |
+|---|---:|---:|---:|
+| SOL | 15/20 | 15/20 | 15/20 |
+| DREX 9B | 11/20 | 0/20 | 11/20 |
+| JEV | 12/20 | 12/20 | 12/20 |
+| PPLX Decider Flash | 14/20 | 13/20 | 14/20 |
+| Fixed workflow | 14/20 | 14/20 | 14/20 |
+| Single agent | 13/20 | 8/20 | 13/20 |
+
+The single-agent final audit was unavailable on one Code episode. DREX's 11
+independently correct patches despite zero workflow passes illustrate why
+correctness and terminal coordination remain separate measures.
+
+### Formal Proof v2 (50 tasks; heterogeneous proof executors)
+
+| Router | Workflow pass | Independent proof audit | Recovery after opportunity |
+|---|---:|---:|---:|
+| PPLX Decider Flash | 30/50 | 30/50 | 16/36 |
+| SOL | 27/50 | 28/50 | 7/30 |
+| DREX 9B | 24/50 | 24/50 | 11/37 |
+| JEV | 22/50 | 24/50 | 22/50 |
+| GPT-OSS-20B | 21/50 | 22/50 | 7/35 |
+| Fixed workflow | 15/50 | 15/50 | 2/37 |
+| Single agent |  |  |  |
+
+Recovery opportunities depend on the router: JEV encounters them on all 50
+tasks, SOL on only 30, so the ratios require their denominators and traces.
+The proof audit can pass when the router misses the terminal contract (SOL:
+one packet; JEV: two; GPT-OSS-20B: one). All six runs completed 50/50
+episodes with zero infrastructure-affected episodes. There is no matched
+single-agent Formal run.
+
+| Router | Action accepted | Valid LLM role output | Effective proof change | Explicit analysis handoff |
+|---|---:|---:|---:|---:|
+| PPLX | 90.1% | 74.9% | 53.9% | 24.4% |
+| SOL | 98.2% | 71.9% | 47.3% | 25.0% |
+| DREX | 82.5% | 64.3% | 40.5% | 61.9% |
+| JEV | 96.4% | 68.4% | 38.7% | 63.0% |
+| GPT-OSS-20B | 79.6% | 73.8% | 47.8% | 19.7% |
+| Fixed workflow | 86.4% | 81.4% | 61.8% | 49.7% |
+
+Action acceptance excludes precondition-rejected dispatches. Valid LLM
+output meets the role/tool contract. Effective proof change means a Builder,
+Integrator or Repair action changed the candidate. Explicit handoff means a
+later action cited an analysis artifact; it is a lower bound because public
+artifacts remain visible even without a citation. Fixed workflow has the
+highest valid-output and proof-change rates, but the lowest workflow pass.
+
+### Structured data / Table QA (40 tasks; Qwen3.5-9B)
+
+| Method | Trusted-gold answer | Workflow pass | STOP F1 | Recovery after opportunity |
+|---|---:|---:|---:|---:|
+| SOL | 27/40 | 24/40 | 0.917 | 11/24 |
+| DREX 9B | 28/40 | 28/40 | 0.857 | 13/23 |
+| JEV | 23/40 | 21/40 | 0.905 | 9/23 |
+| PPLX Decider Flash | 20/40 | 18/40 | 0.654 | 1/17 |
+| Fixed workflow | 29/40 | 28/40 | 0.788 | 12/23 |
+| Single agent | 25/40 | 26/40 | 0.894 | 13/23 |
+
+STOP F1 measures stopping in a fresh, verified, correct-answer state.
+Recovery opportunities vary by policy, so recovery is descriptive rather
+than a controlled causal estimate.
+
+## Routing strategies in Formal Proof v2
+
+The six matched Formal runs reveal several ways to coordinate the nine-role
+pool within 16 calls. These are observations from the supplied full-50
+trajectory report, not an ablation isolating a role's causal contribution.
+The public dataset contains JEV reference trajectories and method-level
+results; complete traces for the other five policies are not packaged there.
+
+- **PPLX** mixes Inspector-guided construction with Compiler → Diagnostician
+  → Repair → Compiler → Verifier recovery. It solved 10/18 multi-hole and
+  12/15 repair-module states; repeated inspections and 51 rejected stale
+  Compiler choices remain inefficient.
+- **SOL** often uses Strategy Analyst → Builder → Compiler → Verifier.
+  Strategy appears in 15/27 successful trajectories and SOL solved 10/17
+  partial-module states. Its 98.2% action acceptance is the highest, but
+  none of its successful trajectories used Diagnostician in this run.
+- **DREX** often builds an obligation, compiles, then builds the next one.
+  It solved 13/15 repair-module states but selected a stale Compiler 94
+  times; Repair changed the candidate on only 35/168 calls.
+- **JEV** starts with Compiler feedback and repeatedly diagnoses and repairs.
+  All 22 workflow successes use recovery; 50/78 valid diagnosis artifacts
+  were explicitly handed off. Its success path has a median of nine calls,
+  and only 4/18 multi-hole initial states passed.
+- **GPT-OSS-20B** mixes construction, strategy and recovery; 135 rejected
+  dispatches and a 19.7% explicit handoff rate expose uncertainty about
+  when a specialist is applicable.
+- **Fixed workflow** follows a broad analysis → construction → integration
+  → verification pipeline. It alone solves three Formal packets (007, 022,
+  040), but solves 15/50 overall and recovers on only 2/37 opportunities.
+
+No router dominates every initial state: PPLX leads on multi-hole
+construction, SOL on partial modules, DREX/JEV on repair modules. A role's
+benefit depends on timing and whether subsequent actions use its output.
+
+## Task coverage and difficulty
+
+**Union coverage** counts a distinct packet if at least one matched method
+passes the published primary endpoint for its domain: `P + E` for Database
+and Code, terminal workflow success for Formal, trusted-gold answer for
+Structured. It does not add scores across methods. Formal independent proof
+audits also cover 41/50 packets in union.
+
+| Domain | Methods | Solved at least once | Solved by at least two | Never solved |
+|---|---:|---:|---:|---:|
+| Database | 6 | 11/12 | 11/12 | 1/12 |
+| Code | 6 | 18/20 | 17/20 | 2/20 |
+| Formal Proof v2 | 6 | 41/50 | 33/50 | 9/50 |
+| Structured Data | 6 | 38/40 | 31/40 | 2/40 |
+| **Total** | **Domain-specific** | **108/122 (88.5%)** | **92/122** | **14/122** |
+
+The Formal report's distribution gives **33/50** solved by at least two
+policies: 41 solved by at least one minus eight solved by exactly one. The
+run files confirm it. Five Formal packets are solved by all six policies;
+eight by only one, and nine by none. A successful run demonstrates that
+*some observed router and executor combination* can solve a task within
+the current budget. It does not establish that a standalone backbone can.
+The 14 unsolved packets cannot be attributed to insufficient model capacity
+alone: routing, executor generation, tools, budget and stochasticity also
+affect outcomes. Formal's 82% union coverage and 18% unresolved tail show
+a substantial solvable core with room to distinguish routing strategies.
 
 ## Public and evaluator-only boundaries
 

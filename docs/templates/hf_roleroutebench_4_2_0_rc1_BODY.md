@@ -151,6 +151,39 @@ The 122-task aggregate adds each domain's declared endpoint for the five
 methods with complete coverage. It combines heterogeneous outcomes and is not
 evidence of statistical dominance or a causal benefit from any single role.
 
+## Task coverage and difficulty
+
+Union coverage is the number of distinct packets passed by at least one of
+the six matched methods in its domain. It uses the same primary endpoint as
+`benchmark_results`: `P + E` (workflow success or independent final-state
+correctness) for Database and Code; terminal workflow success for Formal v2;
+and trusted-gold final-answer correctness for Structured Data. Formal's
+independent final-proof audit union is also 41/50. The Formal comparison has
+five dynamic routers and fixed workflow; no matched single-agent Formal run
+exists. The other three domains include single agent and fixed workflow as
+separate methods.
+
+| Domain | At least one pass | At least two methods pass | No method passes |
+|---|---:|---:|---:|
+| Database migration and integrity | 11/12 | 11/12 | 1/12 |
+| Code debugging | 18/20 | 17/20 | 2/20 |
+| Formal Proof v2 | 41/50 | 33/50 | 9/50 |
+| Structured data / Table QA | 38/40 | 31/40 | 2/40 |
+| **All four domains** | **108/122 (88.5%)** | **92/122** | **14/122** |
+
+The Formal report's count of 32/50 solved by two or more methods conflicts
+with its own per-packet distribution (41 solved by at least one, eight by
+exactly one); the frozen episode records confirm **33/50**. Five Formal
+packets were solved by all six methods, eight by only one, and nine by none.
+Success by any method shows that an observed router-and-executor combination
+could solve that packet within the current environment and budget. It does
+not show that an isolated backbone could solve it. The 14 unresolved tasks
+cannot be attributed to model capacity alone: routing, executor output,
+tools, budget, and randomness may all contribute. Formal v2 has an 82%
+solvable union and an 18% unresolved tail under the six tested methods; no
+single method solves every task in that union. These counts are descriptive
+for this transparent cohort, not a hidden-set difficulty estimate.
+
 ## Loading
 
 ```python
