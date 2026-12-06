@@ -1,0 +1,41 @@
+{
+  "integration_manifest.json": {
+    "version": "structured50_20261206",
+    "packets": 50,
+    "sources": {
+      "finqa": 11,
+      "hitab": 16,
+      "multihiertt": 2,
+      "tatqa": 11,
+      "wtq": 10
+    },
+    "cohorts": {
+      "anchors12": 12,
+      "candidates20": 20,
+      "retained18": 18
+    },
+    "hub_repo": "TrangBui/RoleRouteBench",
+    "github_repo": "BuiThiThanhTrang/RoleRouteBench",
+    "scope": "Structured Data Track B component only; no Track A or other-domain changes",
+    "upload_performed": false,
+    "human_review": "pending",
+    "deepseek_status": "provisional_router_error",
+    "private_directory": "local_only",
+    "public_directory": "public",
+    "github_directory": "github",
+    "runtime_files": 711,
+    "hosted_model_calls": 0
+  },
+  "validation_report.json": {
+    "packet_packs_valid": 50,
+    "staged_tests_passed": true,
+    "staged_test_log": "staged_tests.log",
+    "public_packet_count": 50,
+    "public_gold_or_reference_files": 0,
+    "original_bank_unchanged": true,
+    "scoring_manifest_valid": true,
+    "raw_runs_not_modified": true,
+    "secret_literal_scan_passed": true,
+    "hosted_model_calls": 0
+  }
+}

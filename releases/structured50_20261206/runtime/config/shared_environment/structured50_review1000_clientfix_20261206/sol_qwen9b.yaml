@@ -1,0 +1,27 @@
+packet_root: data/RoutingBench/structured_reasoning_official50_20261205
+output_root: runs/structured_data/structured50_review_reason1000_20261205
+domain: structured_data_processing
+role_cards: config/shared_environment/structured50_review_ready_v1_20261205/roles.json
+seed: 42
+max_calls: 12
+workers: 1
+router:
+  type: llm
+  model: gpt-6-sol-openrouter
+  orchestration_profile: structured
+  reasoning_effort: low
+  max_repair_attempts: 1
+  observable_rejection_guard_enabled: false
+executor:
+  provider: huggingface
+  model: Qwen/Qwen3.5-9B:primeintellect
+  api_key_env: HF_TOKEN
+  max_tokens: 16384
+  timeout_seconds: 300
+  transport_retries: 5
+  max_tool_calls: 1
+  base_url: https://router.huggingface.co/v1
+  protocol: structured_single_action.v1
+  generation_options: {}
+harness_freeze: config/shared_environment/structured50_review1000_clientfix_20261206/harness_manifest.json
+completion_review_protocol: structured_public_review.v1.reason1000

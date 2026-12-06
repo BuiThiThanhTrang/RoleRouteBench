@@ -70,3 +70,13 @@ active file is ignored by Git.
 - Generated Hugging Face payloads are built outside the source tree and validated
   before publication.
 
+## Structured Data: 50-packet revision
+
+The [Structured50 source snapshot](releases/structured50_20261206/README.md)
+records the one-action, reason1000 environment and semantic scoring v1 used for
+the reselected 50-task cohort. It is isolated from the root runtime to preserve
+the other released domains. See its results, trusted-resource requirements, and
+the [Hugging Face update preparation](docs/structured50_release_preparation_vi.md).
+This prepares a Track B component; it does not publish new empirical Track A
+states or automatically replace the active Hugging Face dataset.
+

@@ -1,0 +1,3 @@
+# The versioned snapshot has as-run SHA-256 locks over mixed original bytes.
+# Disable automatic LF/CRLF normalization only for this isolated release.
+/releases/structured50_20261206/** -text

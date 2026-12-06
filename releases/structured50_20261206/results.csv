@@ -1,0 +1,8 @@
+method,packets,passed,end_task_pass,public_pass_stop,stop_f1,stop_tp,stop_fp,stop_fn,recovery_successes,recovery_opportunities,recovery,average_calls,precondition_rejections,router_error_episodes,status
+JEV,50,21,26,27,0.875,21,6,0,12,32,0.375,8.16,0,0,complete_no_router_error
+SOL,50,18,25,21,0.9230769230769231,18,3,0,8,30,0.26666666666666666,9.14,0,0,complete_no_router_error
+DREX,50,16,18,22,0.8,16,8,0,15,43,0.3488372093023256,9.02,118,0,complete_no_router_error
+PPLX,50,16,25,20,0.5161290322580645,16,30,0,6,26,0.23076923076923078,8.94,1,0,complete_no_router_error
+DeepSeek / DeepInfra,50,19,30,24,0.5757575757575758,19,28,0,13,29,0.4482758620689655,8.76,0,1,provisional_router_error
+Single-agent,50,17,22,18,0.9714285714285714,17,1,0,3,28,0.10714285714285714,9.14,0,0,complete_no_router_error
+Predefined,50,15,22,21,0.46153846153846156,15,35,0,7,31,0.22580645161290322,10.8,16,0,complete_no_router_error

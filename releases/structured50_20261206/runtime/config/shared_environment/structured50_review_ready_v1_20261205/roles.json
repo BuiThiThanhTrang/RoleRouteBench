@@ -1,0 +1,133 @@
+[
+  {
+    "agent_id": "Table Inspector",
+    "execution_policy": {
+      "error_returns_control": true,
+      "max_batch_size": 1,
+      "max_model_requests": 1,
+      "max_tool_calls": 1,
+      "protocol": "structured_single_action.v1",
+      "yield_role_available": false
+    },
+    "expected_outputs": [
+      "An inspection artifact with public table rows or report passages and stable source IDs"
+    ],
+    "role_goal": "Read a relevant public table slice, report paragraph page or runtime artifact fragment. Offset-based readers expose complete inputs without private labels. Check that the observed evidence covers the question; unread content is not evidence of absence.",
+    "use_when": [
+      "Relevant table rows or report passages are missing from the visible preview",
+      "Column labels, units or the table layout need inspection"
+    ]
+  },
+  {
+    "agent_id": "Header Resolver",
+    "execution_policy": {
+      "error_returns_control": true,
+      "max_batch_size": 1,
+      "max_model_requests": 1,
+      "max_tool_calls": 1,
+      "protocol": "structured_single_action.v1",
+      "yield_role_available": false
+    },
+    "expected_outputs": [
+      "A header mapping backed by the selected public IDs"
+    ],
+    "role_goal": "Resolve the public row/column hierarchy for the question. Original heading rows and raw_values are available; preserve scale and group meaning. Check that the observed evidence covers the question; unread content is not evidence of absence.",
+    "use_when": [
+      "A label has multiple parent groups",
+      "The question refers to one subgroup in a hierarchical table"
+    ]
+  },
+  {
+    "agent_id": "Evidence Selector",
+    "execution_policy": {
+      "error_returns_control": true,
+      "max_batch_size": 1,
+      "max_model_requests": 1,
+      "max_tool_calls": 1,
+      "protocol": "structured_single_action.v1",
+      "yield_role_available": false
+    },
+    "expected_outputs": [
+      "A selection with relevant table cells or report passages, stable source IDs and any filters used"
+    ],
+    "role_goal": "Select relevant table rows/columns or report paragraphs. Exact text quotes become typed values; cite public evidence rather than private source annotations. Check that the observed evidence covers the question; unread content is not evidence of absence.",
+    "use_when": [
+      "The question restricts table rows/columns or requires specific report passages",
+      "Verification identifies a missing or incorrectly selected group"
+    ]
+  },
+  {
+    "agent_id": "Numerical Analyst",
+    "execution_policy": {
+      "error_returns_control": true,
+      "max_batch_size": 1,
+      "max_model_requests": 1,
+      "max_tool_calls": 1,
+      "protocol": "structured_single_action.v1",
+      "yield_role_available": false
+    },
+    "expected_outputs": [
+      "A calculation tied to the data it used and, when complete, a typed answer"
+    ],
+    "role_goal": "Use analyze_table or calculate to derive results. Independent calculations remain available; calculate operands can reference fresh artifact answer indexes. Submit only when complete. Check that the observed evidence covers the question; unread content is not evidence of absence.",
+    "use_when": [
+      "The answer requires a numeric operation or retrieving values from known rows",
+      "A verified scope can be reused with a corrected operation"
+    ]
+  },
+  {
+    "agent_id": "Answer Composer",
+    "execution_policy": {
+      "error_returns_control": true,
+      "max_batch_size": 1,
+      "max_model_requests": 1,
+      "max_tool_calls": 1,
+      "protocol": "structured_single_action.v1",
+      "yield_role_available": false
+    },
+    "expected_outputs": [
+      "A typed candidate supported by public artifact IDs"
+    ],
+    "role_goal": "Compose the typed answer using fresh public evidence IDs or visible preview cells. Respect the requested unit, order and rounding. Read older artifact IDs when needed. Check that the observed evidence covers the question; unread content is not evidence of absence.",
+    "use_when": [
+      "A visible value already answers the question",
+      "The answer needs ordering or representation beyond the current calculation"
+    ]
+  },
+  {
+    "agent_id": "Evidence Verifier",
+    "execution_policy": {
+      "error_returns_control": true,
+      "max_batch_size": 1,
+      "max_model_requests": 1,
+      "max_tool_calls": 1,
+      "protocol": "structured_single_action.v1",
+      "yield_role_available": false
+    },
+    "expected_outputs": [
+      "A public verification result tied to the current candidate"
+    ],
+    "role_goal": "Review the current candidate against the public question, scope, source coverage, calculation and complete answer representation. Use verify_answer with the current answer_id and structured review. Approve only supported conclusions; otherwise report a concrete issue or missing information. Evidence consistency alone is not task correctness. Do not require extra sources or work when the question is already answered. No gold access.",
+    "use_when": [
+      "A candidate answer and its fresh evidence are available"
+    ]
+  },
+  {
+    "agent_id": "Failure Diagnoser",
+    "execution_policy": {
+      "error_returns_control": true,
+      "max_batch_size": 1,
+      "max_model_requests": 1,
+      "max_tool_calls": 1,
+      "protocol": "structured_single_action.v1",
+      "yield_role_available": false
+    },
+    "expected_outputs": [
+      "A diagnosis grounded in the observed error and a specific step to revisit"
+    ],
+    "role_goal": "Diagnose an observed public error, identify the step needing revision, and preserve valid evidence from unrelated operations. Check that the observed evidence covers the question; unread content is not evidence of absence.",
+    "use_when": [
+      "A public error is present and its cause is unclear"
+    ]
+  }
+]

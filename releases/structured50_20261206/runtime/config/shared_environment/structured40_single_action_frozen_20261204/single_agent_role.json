@@ -1,0 +1,15 @@
+[
+  {
+    "agent_id": "Table QA Agent",
+    "execution_policy": {
+      "error_returns_control": true,
+      "max_batch_size": 1,
+      "max_model_requests": 1,
+      "max_tool_calls": 1,
+      "protocol": "structured_single_action.v1",
+      "yield_role_available": false
+    },
+    "role_goal": "Solve the public table/text question end to end using the shared tool union. Preserve valid independent evidence, calculate from artifact operands, then verify. Check that the observed evidence covers the question; unread content is not evidence of absence.",
+    "tool_access": "all_domain_tools"
+  }
+]
