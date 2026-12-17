@@ -1,0 +1,83 @@
+# SOL router over the same Formal Proof v2 candidate-v4 environment used by
+# JEV and the predefined control. Select the pilot cohort with --packet flags.
+packet_root: data/RoutingBench/formal_v2_release_candidates_50_v4_20261129
+output_root: runs
+domain: formal_proof_v2
+role_cards: config/shared_environment/formal_v2_roles.json
+lean_cache: ../.routingbench_lean_cache
+seed: 42
+max_calls: 16
+workers: 1
+
+router:
+  type: llm
+  provider: huggingface
+  api_key_env: HF_TOKEN
+  model: gpt-oss-20b-hf-router
+  api_model_name: openai/gpt-oss-20b:coreweave
+  orchestration_profile: structured
+  reasoning_effort: low
+  max_repair_attempts: 1
+  observable_rejection_guard_enabled: false
+executor:
+  role_bindings:
+    Goal and Context Inspector: &deterministic
+      deterministic: true
+      native_prompt_format: deterministic
+    Premise Searcher: &gpt_oss_low
+      provider: huggingface
+      base_url: https://router.huggingface.co/v1
+      model: openai/gpt-oss-20b:coreweave
+      api_key_env: HF_TOKEN
+      native_prompt_format: harmony
+      server_applies_native_chat_template: true
+      structured_outputs: true
+      max_tokens: 2048
+      timeout_seconds: 300
+      transport_retries: 5
+      max_tool_calls: 3
+      generation_options:
+        reasoning_effort: low
+    Proof Strategy Analyst:
+      <<: *gpt_oss_low
+    Obligation Proof Builder: &goedel_native
+      provider: modal
+      base_url: https://bt299784--roleroutebench-goedel-prover-v2-8b-server.us-east.modal.direct/v1
+      model: Goedel-LM/Goedel-Prover-V2-8B
+      model_revision: dfd02e6271a58375dfbf3ece0175277cf6b6a89a
+      api_key_env: MODAL_PYTHAGORAS_API_KEY
+      native_prompt_format: server_native_chat_template
+      structured_outputs: true
+      max_tokens: 4096
+      timeout_seconds: 300
+      transport_retries: 12
+      timeout_retries: 1
+      max_tool_calls: 3
+      generation_options:
+        temperature: 0.6
+        top_p: 0.95
+        extra_body:
+          top_k: 20
+    Proof Module Integrator:
+      <<: *goedel_native
+    Lean Compiler Executor:
+      <<: *deterministic
+    Formal Failure Diagnostician:
+      <<: *gpt_oss_low
+    Proof Repair Specialist:
+      <<: *goedel_native
+    Kernel and Dependency Verifier:
+      <<: *deterministic
+
+runtime_audit:
+  lean_version: 4.8.0-rc1
+  mathlib_revision: db651742f2c631e5b8525e9aabcf3d61ed094a4a
+  expected_packets: 50
+runtime:
+  compile_timeout_seconds: 300
+
+candidate_revision:
+  date: "2026-11-29"
+  packet_contract: two_foundations_plus_one_integration
+  model_card_generation_settings: true
+  benchmark_result: false

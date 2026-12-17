@@ -1,0 +1,3 @@
+# Preserve source-archive bytes (including original line endings) on every OS.
+project/** -text
+supplement/** -text

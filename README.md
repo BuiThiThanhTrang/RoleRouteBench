@@ -20,7 +20,7 @@ Track A V1 used internally by this project.
 |---|---|---|
 | Legacy synthetic Track A | LLM-generated simulated states | Published for backward compatibility |
 | Empirical Track A V1 | Recorded live routing states | Not released |
-| Empirical Track A V2 | Current multi-router Track B trajectories | Follow-up release planned within a few days, after the results table finishes and is verified |
+| Empirical Track A V2 | Recorded router-visible decisions from Code, Database and Formal v2 | Published on Hugging Face; proposed labels await human review |
 | Track B | Closed-loop router/executor trajectories | Published and under active revision |
 
 Release metadata must retain this distinction. In particular, the legacy
@@ -70,13 +70,22 @@ active file is ignored by Git.
 - Generated Hugging Face payloads are built outside the source tree and validated
   before publication.
 
-## Structured Data: 50-packet revision
+## Published domain source snapshots
 
 The [Structured50 source snapshot](releases/structured50_20261206/README.md)
 records the one-action, reason1000 environment and semantic scoring v1 used for
 the reselected 50-task cohort. It is isolated from the root runtime to preserve
 the other released domains. See its results, trusted-resource requirements, and
 the [Hugging Face update preparation](docs/structured50_release_preparation_vi.md).
-This prepares a Track B component; it does not publish new empirical Track A
-states or automatically replace the active Hugging Face dataset.
+The 50-task Track B update is published in the versioned `structured50_*`
+configurations on [Hugging Face](https://huggingface.co/datasets/TrangBui/RoleRouteBench).
+The legacy unified `track_b_*` exports still refer to Structured40.
+
+The [Formal Proof v2 source freeze](releases/formal_v2_20261129/README.md)
+provides the exact project-source changes from the archive identified in the
+Hugging Face card. Its 50 public packet trees are hosted on Hugging Face; the
+private evaluator material remains separate. Apply the documented source snapshot to
+the pinned base commit when inspecting or reproducing the released adapter and
+configs. The root runtime also contains earlier Formal and Structured adapters,
+so select the versioned source for each published cohort.
 

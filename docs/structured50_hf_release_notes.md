@@ -1,8 +1,8 @@
 # Structured50: difficulty rebalancing and varied routing requirements
 
-Prepared on 2026-12-06 for `TrangBui/RoleRouteBench`. This is a Structured Data
-Track B update component and dataset-card fragment, not a replacement for the
-whole Hub README or a new global release number. It has not been uploaded.
+Prepared on 2026-12-06 for `TrangBui/RoleRouteBench`. This Structured Data
+Track B component is now published in the versioned `structured50_*` configs;
+this document remains the dataset-card fragment used for that update.
 
 ## Scope and task composition
 

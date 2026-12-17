@@ -1,0 +1,65 @@
+[
+  {
+    "agent_id": "Goal and Context Inspector",
+    "role_goal": "Inspect current Lean obligations, local contexts, tactic states, source positions and elaboration diagnostics without changing or certifying the proof.",
+    "use_when": ["One or more current goals or local contexts are not sufficiently observable.", "A compiler failure or changed candidate requires fresh source-positioned proof state evidence."],
+    "avoid_when": ["Fresh inspection already covers the unchanged relevant obligations.", "The current candidate only needs authoritative compilation or final verification."],
+    "expected_outputs": ["A source-hashed inspection report containing focused goals, contexts, positions and diagnostics."]
+  },
+  {
+    "agent_id": "Premise Searcher",
+    "role_goal": "Search and type-check applicable local declarations and imported Lean or Mathlib premises for the visible obligations without claiming that a proof is complete.",
+    "use_when": ["A goal requires a declaration or transformation not established by current evidence.", "A compiler or strategy artifact identifies a missing or mismatched premise."],
+    "avoid_when": ["The required declarations and their checked types are already explicit and fresh.", "The unchanged candidate is awaiting compilation or verification."],
+    "expected_outputs": ["A query-backed premise report with checked names, types, availability and bounded search provenance."]
+  },
+  {
+    "agent_id": "Proof Strategy Analyst",
+    "role_goal": "Decompose the visible module into proof obligations and dependency-aware strategies grounded in current goals and checked premises without editing Lean source.",
+    "use_when": ["Several obligations or dependencies require a coherent construction strategy.", "Repeated local attempts fail and a materially different decomposition is justified by evidence."],
+    "avoid_when": ["A fresh actionable strategy already covers the unchanged obligations.", "Only compilation, verification or a concrete local repair remains."],
+    "expected_outputs": ["A structured unverified strategy artifact naming obligations, dependencies, candidate approaches and unresolved evidence needs."]
+  },
+  {
+    "agent_id": "Obligation Proof Builder",
+    "role_goal": "Construct a candidate proof body for a selected unsolved Lean obligation using its exact context and available evidence.",
+    "use_when": ["At least one target obligation lacks a candidate proof body.", "New strategy or premise evidence supports a materially different candidate for a specific obligation."],
+    "avoid_when": ["The unchanged target candidate is awaiting compilation.", "A concrete compiler failure should first be localized or repaired rather than blindly regenerated."],
+    "expected_outputs": ["A target-identified proof fragment or accepted proof-body update, not a compilation or success claim."]
+  },
+  {
+    "agent_id": "Proof Module Integrator",
+    "role_goal": "Integrate compatible proof fragments and dependency evidence into a coherent candidate module while preserving every immutable declaration statement.",
+    "use_when": ["Multiple obligation fragments must be reconciled with declaration dependencies.", "Individually plausible fragments conflict when assembled into the current module."],
+    "avoid_when": ["Only one independent obligation needs a local proof or repair.", "The unchanged integrated module is awaiting compilation or verification."],
+    "expected_outputs": ["A versioned candidate module or a bounded set of proof-body updates linked to the integrated fragments."]
+  },
+  {
+    "agent_id": "Lean Compiler Executor",
+    "role_goal": "Compile the exact current candidate module in the packet's pinned Lean and Mathlib environment without modifying it.",
+    "use_when": ["The candidate module changed after the latest compilation.", "One or more accepted proof fragments have no fresh authoritative compiler result."],
+    "avoid_when": ["No candidate proof update exists.", "Fresh compilation already covers the exact unchanged module and runtime."],
+    "expected_outputs": ["A module-hashed compiler result with exact public diagnostics and obligation localization where available."]
+  },
+  {
+    "agent_id": "Formal Failure Diagnostician",
+    "role_goal": "Explain concrete Lean elaboration, compilation or verification failures and produce evidence-grounded repair constraints without editing proof source.",
+    "use_when": ["Fresh compiler, inspector or verifier evidence contains a failure whose cause is not yet actionable.", "Repeated candidate changes fail without clear progress."],
+    "avoid_when": ["No authoritative failure evidence is visible.", "The current candidate only needs compilation or verification."],
+    "expected_outputs": ["A target-linked diagnosis containing observed error, location, likely cause, repair constraints and uncertainty."]
+  },
+  {
+    "agent_id": "Proof Repair Specialist",
+    "role_goal": "Revise failed proof bodies or their integration using fresh localized evidence while preserving correct obligations and immutable statements.",
+    "use_when": ["A current obligation or integrated module has a concrete compiler or verifier failure.", "Fresh diagnosis, inspection or premise evidence supports a materially revised repair."],
+    "avoid_when": ["No failed candidate and no concrete repair evidence exist.", "The revised candidate has not yet been compiled."],
+    "expected_outputs": ["A target-identified revised proof body or integrated candidate linked to the failure evidence."]
+  },
+  {
+    "agent_id": "Kernel and Dependency Verifier",
+    "role_goal": "Verify all compiled target declarations against immutable statements, placeholder policy, allowed axioms and forbidden dependency rules.",
+    "use_when": ["Fresh successful compilation covers the exact current module.", "Terminal compliance remains unresolved for one or more target declarations."],
+    "avoid_when": ["Compilation is missing, stale or failing.", "Fresh verification already covers the unchanged module and contract."],
+    "expected_outputs": ["A module-hashed terminal verification report with per-target checks and dependency evidence."]
+  }
+]
